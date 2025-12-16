@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #fff;
+            --text: #000;
+            --gray: #666;
+            --border: #000;
+        }
+
+        [data-theme="dark"] {
+            --bg: #000;
+            --text: #fff;
+            --gray: #999;
+            --border: #fff;
+        }
+
+        body {
+            font-family: 'Courier Prime', monospace;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        header {
+            padding: 4rem 2rem 3rem;
+            border-bottom: 4px solid var(--border);
+            position: relative;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--text);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--text);
+            color: var(--bg);
+        }
+
+        h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(4rem, 12vw, 8rem);
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            line-height: 0.85;
+            font-weight: 400;
+        }
+
+        .subtitle {
+            font-size: 0.875rem;
+            margin-top: 1rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        main {
+            flex: 1;
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 3rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 1rem 0;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid var(--border);
+            color: var(--text);
+            font-family: 'Courier Prime', monospace;
+            font-size: 1rem;
+            transition: border-bottom-width 0.3s ease;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-bottom-width: 4px;
+        }
+
+        input::placeholder {
+            color: var(--gray);
+            opacity: 0.5;
+        }
+
+        /* Fix for date input in dark mode */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(var(--invert, 0));
+        }
+
+        [data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 3rem;
+            margin-top: 1rem;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+        }
+
+        input[type="radio"] {
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            background: transparent;
+            cursor: pointer;
+            position: relative;
+        }
+
+        input[type="radio"]:checked {
+            background: var(--text);
+        }
+
+        input[type="radio"]:checked::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--bg);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .radio-option label {
+            margin: 0;
+            cursor: pointer;
+            font-size: 0.875rem;
+            text-transform: none;
+            letter-spacing: normal;
+            font-weight: 400;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        input[type="checkbox"] {
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            border: 2px solid var(--border);
+            background: transparent;
+            cursor: pointer;
+            position: relative;
+            margin-top: 2px;
+        }
+
+        input[type="checkbox"]:checked {
+            background: var(--text);
+        }
+
+        input[type="checkbox"]:checked::after {
+            content: '✓';
+            position: absolute;
+            color: var(--bg);
+            font-size: 16px;
+            font-weight: bold;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .checkbox-label {
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+
+        .checkbox-label a {
+            color: var(--text);
+            text-decoration: none;
+            border-bottom: 2px solid var(--text);
+            font-weight: 700;
+            transition: opacity 0.2s ease;
+        }
+
+        .checkbox-label a:hover {
+            opacity: 0.5;
+        }
+
+        .helper-text {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-top: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 1.5rem 2rem;
+            background: var(--text);
+            color: var(--bg);
+            border: none;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+        }
+
+        button[type="submit"]:hover {
+            background: var(--bg);
+            color: var(--text);
+            outline: 4px solid var(--text);
+            outline-offset: -4px;
+        }
+
+        button[type="submit"]:active {
+            transform: scale(0.98);
+        }
+
+        footer {
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        select {
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23000' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0 center;
+            padding-right: 20px;
+        }
+
+        [data-theme="dark"] select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23fff' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+        }
+
+        .error-message {
+            color: var(--gray);
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        input:invalid:not(:placeholder-shown) ~ .error-message {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 3rem 1.5rem 2rem;
+            }
+
+            .theme-toggle {
+                top: 1.5rem;
+                right: 1.5rem;
+                font-size: 1rem;
+                padding: 0.5rem 1rem;
+            }
+
+            main {
+                padding: 3rem 1.5rem;
+            }
+
+            .radio-group {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            h1 {
+                font-size: 3.5rem;
+            }
+
+            button[type="submit"] {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <button class="theme-toggle" id="themeToggle">☀️ Light</button>
+        <h1>REGISTRATION</h1>
+        <p class="subtitle">Create Account</p>
+    </header>
+
+    <main>
+        <form id="registrationForm" novalidate>
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input 
+                    type="text" 
+                    id="fullName" 
+                    name="fullName" 
+                    required 
+                    minlength="3"
+                    placeholder="John Doe"
+                >
+                <p class="helper-text">Minimum 3 characters</p>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    required
+                    placeholder="john@example.com"
+                >
+                <p class="helper-text">Valid email required</p>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    required 
+                    minlength="8"
+                    pattern="^(?=.*[0-9])(?=.*[\W_]).{8,}$"
+                    placeholder="••••••••"
+                >
+                <p class="helper-text">8+ characters, 1 number, 1 special character</p>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input 
+                    type="password" 
+                    id="confirmPassword" 
+                    name="confirmPassword" 
+                    required
+                    placeholder="••••••••"
+                >
+                <p class="helper-text error-message" id="passwordMismatch">Passwords do not match</p>
+            </div>
+
+            <div class="form-group">
+                <label>Gender</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="male" name="gender" value="male" required>
+                        <label for="male">Male</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="female" name="gender" value="female" required>
+                        <label for="female">Female</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="other" name="gender" value="other" required>
+                        <label for="other">Other</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="dob">Date of Birth</label>
+                <input 
+                    type="date" 
+                    id="dob" 
+                    name="dob" 
+                    required
+                    max=""
+                >
+                <p class="helper-text">Must be 18+ years old</p>
+            </div>
+
+            <div class="form-group">
+                <label for="country">Country</label>
+                <select id="country" name="country" required>
+                    <option value="">Select your country</option>
+                    <option value="US">United States</option>
+                    <option value="UK">United Kingdom</option>
+                    <option value="CA">Canada</option>
+                    <option value="AU">Australia</option>
+                    <option value="DE">Germany</option>
+                    <option value="FR">France</option>
+                    <option value="ES">Spain</option>
+                    <option value="IT">Italy</option>
+                    <option value="JP">Japan</option>
+                    <option value="CN">China</option>
+                    <option value="IN">India</option>
+                    <option value="BR">Brazil</option>
+                    <option value="MX">Mexico</option>
+                    <option value="PH">Philippines</option>
+                    <option value="OTHER">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Terms & Conditions</label>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <div class="checkbox-label">
+                        ✅ I agree to the <a href="terms.html" target="_blank">Terms & Conditions</a>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit">Submit</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>© 2024 Registration System</p>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        
+        // Check for saved theme preference or default to light
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', currentTheme);
+        updateToggleButton(currentTheme);
+        
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateToggleButton(newTheme);
+        });
+        
+        function updateToggleButton(theme) {
+            if (theme === 'dark') {
+                themeToggle.textContent = '🌙 Dark';
+            } else {
+                themeToggle.textContent = '☀️ Light';
+            }
+        }
+
+        // Set max date for DOB (18 years old)
+        const dobInput = document.getElementById('dob');
+        const today = new Date();
+        const maxDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+        dobInput.max = maxDate.toISOString().split('T')[0];
+
+        // Confirm password validation
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const passwordMismatchMessage = document.getElementById('passwordMismatch');
+
+        function validatePasswordMatch() {
+            if (confirmPasswordInput.value && passwordInput.value !== confirmPasswordInput.value) {
+                confirmPasswordInput.setCustomValidity('Passwords do not match');
+                passwordMismatchMessage.style.display = 'block';
+            } else {
+                confirmPasswordInput.setCustomValidity('');
+                passwordMismatchMessage.style.display = 'none';
+            }
+        }
+
+        passwordInput.addEventListener('input', validatePasswordMatch);
+        confirmPasswordInput.addEventListener('input', validatePasswordMatch);
+
+        // Form submission
+        const form = document.getElementById('registrationForm');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (this.checkValidity()) {
+                if (passwordInput.value !== confirmPasswordInput.value) {
+                    confirmPasswordInput.focus();
+                    validatePasswordMatch();
+                    return;
+                }
+                alert('Registration successful! ✅');
+            } else {
+                this.reportValidity();
+            }
+        });
+    </script>
+</body>
+</html>

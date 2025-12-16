@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Conditions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #fff;
+            --text: #000;
+            --gray: #666;
+            --border: #000;
+        }
+
+        [data-theme="dark"] {
+            --bg: #000;
+            --text: #fff;
+            --gray: #999;
+            --border: #fff;
+        }
+
+        body {
+            font-family: 'Courier Prime', monospace;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        header {
+            padding: 4rem 2rem 3rem;
+            border-bottom: 4px solid var(--border);
+            position: relative;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--text);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--text);
+            color: var(--bg);
+        }
+
+        h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 10vw, 6rem);
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            line-height: 0.85;
+            font-weight: 400;
+        }
+
+        main {
+            flex: 1;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .terms-section {
+            margin-bottom: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .terms-section:last-of-type {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .effective-date {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 3rem;
+            padding: 1rem;
+            border: 1px solid var(--border);
+        }
+
+        .back-link {
+            display: inline-block;
+            padding: 1.25rem 2.5rem;
+            background: var(--text);
+            color: var(--bg);
+            text-decoration: none;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+        }
+
+        .back-link:hover {
+            background: var(--bg);
+            color: var(--text);
+            outline: 4px solid var(--text);
+            outline-offset: -4px;
+        }
+
+        footer {
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 3rem 1.5rem 2rem;
+            }
+
+            .theme-toggle {
+                top: 1.5rem;
+                right: 1.5rem;
+                font-size: 1rem;
+                padding: 0.5rem 1rem;
+            }
+
+            main {
+                padding: 3rem 1.5rem;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .back-link {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <button class="theme-toggle" id="themeToggle">☀️ Light</button>
+        <h1>TERMS & CONDITIONS</h1>
+    </header>
+
+    <main>
+        <div class="effective-date">
+            Effective Date: December 16, 2024
+        </div>
+
+        <div class="terms-section">
+            <h2>1. Acceptance of Terms</h2>
+            <p>
+                By accessing and using this registration system, you accept and agree to be bound by the terms and 
+                provisions of this agreement. If you do not agree to these terms, you should not use this service.
+            </p>
+            <p>
+                These terms apply to all visitors, users, and others who access or use the service. Your continued 
+                use of the service will be deemed as acceptance of these terms.
+            </p>
+        </div>
+
+        <div class="terms-section">
+            <h2>2. User Account</h2>
+            <p>
+                When you create an account with us, you must provide information that is accurate, complete, and 
+                current at all times. Failure to do so constitutes a breach of the Terms.
+            </p>
+            <p>
+                You are responsible for safeguarding the password that you use to access the service and for any 
+                activities or actions under your password. You must notify us immediately upon becoming aware of 
+                any breach of security or unauthorized use of your account.
+            </p>
+        </div>
+
+        <div class="terms-section">
+            <h2>3. Privacy and Data Protection</h2>
+            <p>
+                We are committed to protecting your personal information. Your use of our service is also governed 
+                by our Privacy Policy, which describes how we collect, use, and share your personal information.
+            </p>
+            <p>
+                By using this service, you consent to our collection and use of personal data as outlined in our 
+                Privacy Policy. We implement appropriate security measures to protect your data from unauthorized 
+                access, alteration, or destruction.
+            </p>
+        </div>
+
+        <div class="terms-section">
+            <h2>4. User Conduct</h2>
+            <p>
+                You agree not to use the service to violate any laws or regulations, infringe upon the rights of 
+                others, transmit any harmful or malicious code, engage in any fraudulent activity, impersonate any 
+                person or entity, or interfere with the proper functioning of the service.
+            </p>
+        </div>
+
+        <div class="terms-section">
+            <h2>5. Intellectual Property</h2>
+            <p>
+                The service and its original content, features, and functionality are owned by us and are protected 
+                by international copyright, trademark, patent, trade secret, and other intellectual property laws.
+            </p>
+            <p>
+                You may not reproduce, distribute, modify, create derivative works of, publicly display, or exploit 
+                any of the content without our prior written consent.
+            </p>
+        </div>
+
+        <div class="terms-section">
+            <h2>6. Termination</h2>
+            <p>
+                We may terminate or suspend your account immediately, without prior notice or liability, for any 
+                reason whatsoever, including without limitation if you breach the Terms.
+            </p>
+            <p>
+                Upon termination, your right to use the service will immediately cease. If you wish to terminate 
+                your account, you may simply discontinue using the service.
+            </p>
+        </div>
+
+        <div class="terms-section">
+            <h2>7. Limitation of Liability</h2>
+            <p>
+                In no event shall we, nor our directors, employees, partners, agents, suppliers, or affiliates, be 
+                liable for any indirect, incidental, special, consequential, or punitive damages, including without 
+                limitation, loss of profits, data, use, goodwill, or other intangible losses.
+            </p>
+        </div>
+
+        <div class="terms-section">
+            <h2>8. Changes to Terms</h2>
+            <p>
+                We reserve the right, at our sole discretion, to modify or replace these Terms at any time. We will 
+                provide notice of any material changes by posting the new Terms on this page.
+            </p>
+            <p>
+                Your continued use of the service after we post any modifications to the Terms will constitute your 
+                acknowledgment of the modifications and your consent to abide by the modified Terms.
+            </p>
+        </div>
+
+        <div class="terms-section">
+            <h2>9. Contact Information</h2>
+            <p>
+                If you have any questions about these Terms, please contact us at legal@registrationsystem.com
+            </p>
+        </div>
+
+        <div class="terms-section">
+            <h2>10. Governing Law</h2>
+            <p>
+                These Terms shall be governed and construed in accordance with the laws of the jurisdiction in which 
+                we operate, without regard to its conflict of law provisions.
+            </p>
+            <p>
+                Our failure to enforce any right or provision of these Terms will not be considered a waiver of those 
+                rights. If any provision of these Terms is held to be invalid or unenforceable by a court, the 
+                remaining provisions of these Terms will remain in effect.
+            </p>
+        </div>
+
+        <a href="registration-form.html" class="back-link">← Back to Registration</a>
+    </main>
+
+    <footer>
+        <p>© 2024 Registration System</p>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        
+        // Check for saved theme preference or default to light
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', currentTheme);
+        updateToggleButton(currentTheme);
+        
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateToggleButton(newTheme);
+        });
+        
+        function updateToggleButton(theme) {
+            if (theme === 'dark') {
+                themeToggle.textContent = '🌙 Dark';
+            } else {
+                themeToggle.textContent = '☀️ Light';
+            }
+        }
+    </script>
+</body>
+</html>
